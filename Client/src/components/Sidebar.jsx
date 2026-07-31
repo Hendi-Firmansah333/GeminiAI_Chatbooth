@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router-dom';
 import { BookOpen, Clock, Activity, Heart, FileText, BarChart2, Video, Users, Settings, HelpCircle } from 'lucide-react';
 import './Sidebar.css';
 
@@ -10,17 +11,17 @@ export default function Sidebar() {
       </div>
 
       <div className="nav-section">
-        <a href="#" className="nav-item active">
+        <NavLink to="/" className={({isActive}) => `nav-item ${isActive ? 'active' : ''}`}>
           <div className="nav-icon-box" style={{background: 'var(--accent-color)'}}>
             <BookOpen size={18} />
           </div>
           Beranda
-        </a>
+        </NavLink>
       </div>
 
       <div className="nav-section">
         <span className="nav-label">PELAJARAN</span>
-        <a href="#" className="nav-item"><BookOpen size={18} /> Teknik Belajar</a>
+        <NavLink to="/teknik-belajar" className={({isActive}) => `nav-item ${isActive ? 'active' : ''}`}><BookOpen size={18} /> Teknik Belajar</NavLink>
         <a href="#" className="nav-item"><Clock size={18} /> Manajemen Waktu</a>
         <a href="#" className="nav-item"><Activity size={18} /> Produktivitas</a>
         <a href="#" className="nav-item"><Heart size={18} /> Motivasi</a>

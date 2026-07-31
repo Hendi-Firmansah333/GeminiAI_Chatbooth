@@ -1,0 +1,71 @@
+.teknik-belajar-page {
+  /* Reuse dashboard padding */
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.header-icon-wrapper {
+  background: rgba(99, 102, 241, 0.1);
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.teknik-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.method-card {
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+.method-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.method-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.pomodoro {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+}
+
+.feynman {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.spaced-repetition {
+  background: linear-gradient(135deg, #10b981, #047857);
+}
+
+.tips-container {
+  border-left: 4px solid var(--accent-color);
+}
+
+.tips-list {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  color: var(--text-muted);
+}
+
+.tips-list li {
+  margin-bottom: 0.5rem;
+}
