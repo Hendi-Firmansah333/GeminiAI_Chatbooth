@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { BookOpen, Target, Clock, Brain, Coffee, Zap, Layers, RefreshCw, Sparkles, BookMarked, CheckCircle2 } from 'lucide-react';
 import './TeknikBelajar.css';
 
@@ -81,7 +82,12 @@ export default function TeknikBelajar() {
       
       <div className="teknik-grid">
         {techniques.map((tech, index) => (
-          <div key={tech.id} className="tech-card glass-panel" style={{animationDelay: `${index * 0.1}s`}}>
+          <Link 
+            to={`/teknik-belajar/${tech.id}`} 
+            key={tech.id} 
+            className="tech-card glass-panel" 
+            style={{animationDelay: `${index * 0.1}s`, textDecoration: 'none', display: 'flex'}}
+          >
             <div className="tech-card-header">
               <div className={`tech-icon ${tech.iconBg}`}>
                 {tech.icon}
@@ -94,10 +100,10 @@ export default function TeknikBelajar() {
             </div>
             <h3 className="tech-title">{tech.title}</h3>
             <p className="tech-desc">{tech.desc}</p>
-            <button className="learn-more-btn">
+            <div className="learn-more-btn mt-auto">
               Pelajari Lebih Lanjut <span className="arrow">→</span>
-            </button>
-          </div>
+            </div>
+          </Link>
         ))}
       </div>
       
