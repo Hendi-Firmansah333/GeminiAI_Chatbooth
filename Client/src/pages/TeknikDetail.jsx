@@ -172,6 +172,129 @@ export default function TeknikDetail() {
     );
   }
 
+  if (id === 'feynman') {
+    return (
+      <div className="teknik-detail-page dashboard animate-fade-in">
+        <Link to="/teknik-belajar" className="back-link">
+          <ArrowLeft size={18} /> Kembali ke Teknik Belajar
+        </Link>
+
+        <header className="detail-hero feynman-hero mt-6">
+          <div className="hero-content">
+            <div className="detail-icon-wrapper feynman-icon">
+              <Target size={40} className="text-white floating-icon" />
+            </div>
+            <div>
+              <h1 className="detail-title">Teknik Feynman</h1>
+              <p className="detail-subtitle">Uji pemahaman sejati Anda dengan menjelaskan materi secara sederhana seolah mengajarkannya pada anak kecil.</p>
+            </div>
+          </div>
+        </header>
+
+        <div className="detail-grid mt-8">
+          {/* Main Content Area */}
+          <div className="main-content">
+            <div className="glass-panel p-8 feynman-canvas">
+              <h3 className="font-bold text-xl mb-4 flex items-center"><Zap className="mr-2 text-blue-400" /> Kanvas Feynman</h3>
+              <p className="text-muted text-sm mb-6 line-height-1.5">
+                Tuliskan konsep yang sedang Anda pelajari. Cobalah jelaskan konsep tersebut menggunakan analogi kehidupan sehari-hari tanpa jargon atau bahasa teknis rumit.
+              </p>
+              
+              <input 
+                type="text" 
+                placeholder="Contoh Topik: Hukum Newton Ke-3, Inflasi Ekonomi, dll."
+                className="custom-input mb-4"
+              />
+              <textarea 
+                placeholder="Jelaskan di sini seolah Anda sedang mengajarkan anak usia 12 tahun..." 
+                className="custom-textarea"
+                rows="7"
+              ></textarea>
+              
+              <div className="flex justify-between items-center mt-4">
+                <span className="text-xs text-blue-400 font-medium bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
+                  Ingat: Jika Anda tidak bisa menjelaskannya secara sederhana, Anda belum memahaminya dengan baik.
+                </span>
+                <button className="btn btn-primary bg-blue-600 hover:bg-blue-700 border-none">Simpan Penjelasan</button>
+              </div>
+            </div>
+
+            <div className="steps-wrapper mt-6">
+              <div className="steps-title"><Zap className="mr-2 text-blue-400" /> 4 Langkah Teknik Feynman</div>
+              <div className="steps-container">
+                <div className="step-item feynman-step">
+                  <div className="step-number feynman-number">1</div>
+                  <div className="step-content">
+                    <h4>Pilih Konsep</h4>
+                    <p className="text-muted text-sm">Tuliskan nama materi/konsep yang ingin Anda pahami secara mendalam di atas selembar kertas (atau kanvas di atas).</p>
+                  </div>
+                </div>
+                <div className="step-item feynman-step">
+                  <div className="step-number feynman-number">2</div>
+                  <div className="step-content">
+                    <h4>Jelaskan pada Anak Kecil</h4>
+                    <p className="text-muted text-sm">Tuliskan penjelasan mengenai konsep tersebut dengan menggunakan bahasa yang sangat sederhana, hindari istilah rumit.</p>
+                  </div>
+                </div>
+                <div className="step-item feynman-step">
+                  <div className="step-number feynman-number">3</div>
+                  <div className="step-content">
+                    <h4>Identifikasi Celah</h4>
+                    <p className="text-muted text-sm">Ketahui bagian mana yang Anda kesulitan menjelaskannya, lalu kembali pelajari sumber materi aslinya.</p>
+                  </div>
+                </div>
+                <div className="step-item feynman-step">
+                  <div className="step-number feynman-number">4</div>
+                  <div className="step-content">
+                    <h4>Sederhanakan & Gunakan Analogi</h4>
+                    <p className="text-muted text-sm">Saring penjelasan Anda menjadi lebih padat. Gunakan analogi kehidupan nyata untuk mempermudah perumpamaan.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Sidebar Area */}
+          <div className="sidebar-content">
+            <div className="sidebar-panel">
+              <h3>Kenapa Ini Efektif?</h3>
+              <ul className="benefits-list">
+                <li>
+                  <CheckCircle2 size={18} className="text-blue-400" />
+                  <div>
+                    <strong>Membongkar Ilusi Pemahaman</strong>
+                    Seringkali kita merasa "paham" hanya karena sudah membaca. Feynman memaksa kita mengujinya secara nyata.
+                  </div>
+                </li>
+                <li>
+                  <CheckCircle2 size={18} className="text-blue-400" />
+                  <div>
+                    <strong>Memori Jangka Panjang</strong>
+                    Menghubungkan konsep baru dengan analogi yang sudah dikenal menguatkan sambungan neuron di otak.
+                  </div>
+                </li>
+                <li>
+                  <CheckCircle2 size={18} className="text-blue-400" />
+                  <div>
+                    <strong>Menemukan Titik Lemah</strong>
+                    Titik di mana Anda kehabisan kata-kata untuk menjelaskan adalah indikator jelas bagian mana yang harus Anda pelajari lagi.
+                  </div>
+                </li>
+              </ul>
+              
+              <div className="pro-tip-box" style={{background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(0, 0, 0, 0.3))', borderColor: 'rgba(59, 130, 246, 0.2)'}}>
+                <h4 className="text-blue-400">💡 PRO TIP</h4>
+                <p className="text-sm text-gray-300 mt-2 line-height-1.5">
+                  Anda bisa menyuruh Chatbot AI di kanan bawah untuk: "Berikan saya perumpamaan/analogi kehidupan nyata untuk menjelaskan konsep [Topik Anda]".
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   // Placeholder for other techniques
   return (
     <div className="teknik-detail-page dashboard animate-fade-in flex flex-col items-center justify-center">
