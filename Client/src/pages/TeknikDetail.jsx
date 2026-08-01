@@ -96,8 +96,8 @@ export default function TeknikDetail() {
               </p>
             </div>
 
-            <div className="glass-panel p-8 mt-6">
-              <h3 className="font-bold text-xl mb-4 flex items-center"><Zap className="mr-2 text-accent" /> Bagaimana Cara Kerjanya?</h3>
+            <div className="steps-wrapper mt-6">
+              <div className="steps-title"><Zap className="mr-2 text-accent" /> Bagaimana Cara Kerjanya?</div>
               <div className="steps-container">
                 <div className="step-item">
                   <div className="step-number">1</div>
@@ -109,14 +109,14 @@ export default function TeknikDetail() {
                 <div className="step-item">
                   <div className="step-number">2</div>
                   <div className="step-content">
-                    <h4>Nyalakan Timer 25 Menit</h4>
+                    <h4>Nyalakan Timer</h4>
                     <p className="text-muted text-sm">Fokus penuh 100% pada tugas tersebut sampai timer berbunyi.</p>
                   </div>
                 </div>
                 <div className="step-item">
                   <div className="step-number">3</div>
                   <div className="step-content">
-                    <h4>Istirahat Pendek 5 Menit</h4>
+                    <h4>Istirahat Pendek</h4>
                     <p className="text-muted text-sm">Berdiri, regangkan badan, minum air. Jauhkan mata dari layar.</p>
                   </div>
                 </div>
@@ -124,7 +124,7 @@ export default function TeknikDetail() {
                   <div className="step-number">4</div>
                   <div className="step-content">
                     <h4>Istirahat Panjang</h4>
-                    <p className="text-muted text-sm">Setelah 4 siklus Pomodoro (4 x 25 menit), ambil istirahat 15-30 menit.</p>
+                    <p className="text-muted text-sm">Setelah 4 siklus Pomodoro, ambil istirahat 15-30 menit.</p>
                   </div>
                 </div>
               </div>
@@ -133,29 +133,38 @@ export default function TeknikDetail() {
 
           {/* Sidebar Area */}
           <div className="sidebar-content">
-            <div className="glass-panel p-6">
-              <h3 className="font-bold text-lg mb-4">Kenapa Ini Efektif?</h3>
+            <div className="sidebar-panel">
+              <h3>Kenapa Ini Efektif?</h3>
               <ul className="benefits-list">
                 <li>
-                  <CheckCircle2 size={16} className="text-green-400" />
-                  <span><strong>Mengurangi Prokrasinasi:</strong> 25 menit terasa sangat ringan dibandingkan "belajar berjam-jam".</span>
+                  <CheckCircle2 size={18} className="text-green-400" />
+                  <div>
+                    <strong>Mengurangi Prokrasinasi</strong>
+                    25 menit terasa sangat ringan dibandingkan "belajar berjam-jam".
+                  </div>
                 </li>
                 <li>
-                  <CheckCircle2 size={16} className="text-green-400" />
-                  <span><strong>Mencegah Kelelahan:</strong> Istirahat berkala menjaga fungsi kognitif otak tetap optimal.</span>
+                  <CheckCircle2 size={18} className="text-green-400" />
+                  <div>
+                    <strong>Mencegah Kelelahan</strong>
+                    Istirahat berkala menjaga fungsi kognitif otak tetap optimal.
+                  </div>
                 </li>
                 <li>
-                  <CheckCircle2 size={16} className="text-green-400" />
-                  <span><strong>Fokus Laser:</strong> Menghilangkan keinginan multitasking.</span>
+                  <CheckCircle2 size={18} className="text-green-400" />
+                  <div>
+                    <strong>Fokus Laser</strong>
+                    Menghilangkan keinginan multitasking karena ada batasan waktu.
+                  </div>
                 </li>
               </ul>
-            </div>
-
-            <div className="glass-panel p-6 mt-6 pro-tip-box">
-              <h4 className="font-bold text-sm text-amber-400 mb-2">💡 PRO TIP</h4>
-              <p className="text-sm text-gray-300">
-                Gunakan asisten AI di kanan bawah layar untuk membantu merangkum materi selama 25 menit waktu fokus Anda berjalan!
-              </p>
+              
+              <div className="pro-tip-box">
+                <h4>💡 PRO TIP</h4>
+                <p className="text-sm text-gray-300 mt-2 line-height-1.5">
+                  Gunakan asisten AI di kanan bawah layar untuk membantu merangkum materi selama 25 menit waktu fokus Anda berjalan!
+                </p>
+              </div>
             </div>
           </div>
         </div>

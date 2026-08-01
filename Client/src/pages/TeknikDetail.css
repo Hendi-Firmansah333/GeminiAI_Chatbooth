@@ -12,6 +12,7 @@
   border-radius: 10px;
 }
 
+/* Back Link */
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -21,20 +22,29 @@
   font-size: 0.95rem;
   font-weight: 500;
   transition: color 0.2s, transform 0.2s;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  width: fit-content;
 }
 
 .back-link:hover {
   color: white;
+  background: rgba(255, 255, 255, 0.08);
   transform: translateX(-4px);
 }
 
+/* Hero Section */
 .detail-hero {
   padding: 2.5rem;
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.05);
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 
 .pomodoro-hero {
@@ -42,37 +52,60 @@
   box-shadow: inset 0 0 40px rgba(239, 68, 68, 0.05);
 }
 
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
 .detail-icon-wrapper {
   background: linear-gradient(135deg, #ef4444, #b91c1c);
   padding: 1.5rem;
-  border-radius: 24px;
+  border-radius: 20px;
   box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .detail-title {
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   font-weight: 800;
   margin-bottom: 0.5rem;
   color: white;
+  letter-spacing: -0.02em;
 }
 
 .detail-subtitle {
   color: #cbd5e1;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   max-width: 600px;
   line-height: 1.6;
 }
 
+/* Grid Layout */
 .detail-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 1fr 380px;
   gap: 2rem;
+  margin-top: 2rem;
 }
 
-/* Timer Styles */
+/* Timer Card */
 .timer-section {
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(20, 22, 38, 0.7), rgba(15, 17, 26, 0.9));
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
 .timer-section::before {
@@ -80,56 +113,66 @@
   position: absolute;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(239, 68, 68, 0.1) 0%, transparent 70%);
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.08) 0%, transparent 60%);
   z-index: 0;
   pointer-events: none;
 }
 
-.timer-display {
-  font-size: 6rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: white;
-  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
-  margin: 1rem 0;
+.timer-badge {
   position: relative;
   z-index: 1;
+  margin-bottom: 1.5rem;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.4rem 1rem;
-  border-radius: 20px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 30px;
   font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  position: relative;
-  z-index: 1;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
 .work-badge {
-  background: rgba(239, 68, 68, 0.2);
+  background: rgba(239, 68, 68, 0.15);
   color: #fca5a5;
   border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 .break-badge {
-  background: rgba(16, 185, 129, 0.2);
+  background: rgba(16, 185, 129, 0.15);
   color: #6ee7b7;
   border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.timer-display {
+  font-size: 6.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: white;
+  text-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .timer-controls {
   position: relative;
   z-index: 1;
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
 }
 
 .btn-control {
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -138,11 +181,12 @@
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
   color: white;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
 }
 
 .btn-control:hover {
-  transform: translateY(-4px) scale(1.05);
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
 }
 
 .btn-control:active {
@@ -156,61 +200,112 @@
   background: linear-gradient(135deg, #f59e0b, #d97706);
 }
 .btn-reset {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 56px;
+  height: 56px;
+  align-self: center;
 }
 .btn-reset:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.15);
 }
 
-/* Steps */
-.steps-container {
+.timer-hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 400px;
+  margin: 2rem auto 0;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+/* Steps Container */
+.steps-wrapper {
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 2rem;
+  background: rgba(20, 22, 38, 0.4);
+}
+
+.steps-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  align-items: center;
+  color: white;
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem;
 }
 
 .step-item {
   display: flex;
   gap: 1.25rem;
   background: rgba(0, 0, 0, 0.2);
-  padding: 1.25rem;
+  padding: 1.5rem;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.03);
   transition: transform 0.2s, background 0.2s;
 }
 
 .step-item:hover {
-  transform: translateX(5px);
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .step-number {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(239, 68, 68, 0.2);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.05));
   color: #fca5a5;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
+  font-size: 1.1rem;
   flex-shrink: 0;
   border: 1px solid rgba(239, 68, 68, 0.3);
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.1);
 }
 
 .step-content h4 {
   font-weight: 700;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.4rem;
   color: #f8fafc;
+  font-size: 1.05rem;
 }
 
-/* Benefits list */
+.step-content p {
+  line-height: 1.5;
+}
+
+/* Sidebar Section */
+.sidebar-panel {
+  background: rgba(20, 22, 38, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 2rem;
+  height: 100%;
+}
+
+.sidebar-panel h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
 .benefits-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.25rem;
   list-style: none;
   padding: 0;
 }
@@ -218,20 +313,43 @@
 .benefits-list li {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 1rem;
   font-size: 0.95rem;
   color: #cbd5e1;
-  line-height: 1.5;
+  line-height: 1.6;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
 }
 
 .benefits-list li svg {
   flex-shrink: 0;
   margin-top: 0.2rem;
+  filter: drop-shadow(0 2px 4px rgba(74, 222, 128, 0.2));
+}
+
+.benefits-list strong {
+  color: white;
+  display: block;
+  margin-bottom: 0.2rem;
 }
 
 .pro-tip-box {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(0, 0, 0, 0.2));
-  border-left: 4px solid #f59e0b;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(0, 0, 0, 0.3));
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+.pro-tip-box h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fcd34d;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
 }
 
 /* Responsive */
