@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Play, Pause, RotateCcw, Clock, Target, CheckCircle2, ChevronRight, Zap, BookOpen, RefreshCw } from 'lucide-react';
+import { ArrowLeft, Play, Pause, RotateCcw, Clock, Target, CheckCircle2, ChevronRight, Zap, BookOpen, RefreshCw, Brain } from 'lucide-react';
 import './TeknikDetail.css';
 
 export default function TeknikDetail() {
@@ -30,6 +30,30 @@ export default function TeknikDetail() {
     setSpacedDay(0);
     setSpacedRetention(100);
     setSpacedReviews(0);
+  };
+
+  // Active Recall Flashcard State
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [cardIndex, setCardIndex] = useState(0);
+  
+  const flashcards = [
+    { q: "Apa inti dari metode Active Recall?", a: "Menguji diri sendiri secara aktif untuk memanggil informasi dari memori, bukan pasif membaca ulang teks." },
+    { q: "Mengapa membaca catatan berulang kali kurang efektif?", a: "Membaca berulang menciptakan 'ilusi kompetensi'. Otak merasa mengenali materi (familiar), padahal belum tentu bisa memanggilnya saat ujian." },
+    { q: "Kapan waktu terbaik melakukan Active Recall?", a: "Setiap selesai mempelajari bab baru (tutup buku & buat ringkasan dari ingatan) dan saat akan menghadapi ujian." }
+  ];
+
+  const nextCard = () => {
+    setIsFlipped(false);
+    setTimeout(() => {
+      setCardIndex((prev) => (prev + 1) % flashcards.length);
+    }, 150);
+  };
+
+  const prevCard = () => {
+    setIsFlipped(false);
+    setTimeout(() => {
+      setCardIndex((prev) => (prev === 0 ? flashcards.length - 1 : prev - 1));
+    }, 150);
   };
 
   useEffect(() => {
@@ -440,6 +464,128 @@ export default function TeknikDetail() {
                 <h4 className="text-emerald-400">💡 PRO TIP</h4>
                 <p className="text-sm text-gray-300 mt-2 line-height-1.5">
                   Anda bisa memanfaatkan fitur "Buat Jadwal Belajar" di halaman Chatbot untuk secara otomatis membuat jadwal Spaced Repetition untuk materi ujian Anda!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === 'active') {
+    return (
+      <div className="teknik-detail-page dashboard animate-fade-in">
+        <Link to="/teknik-belajar" className="back-link">
+          <ArrowLeft size={18} /> Kembali ke Teknik Belajar
+        </Link>
+
+        <header className="detail-hero active-hero mt-6">
+          <div className="hero-content">
+            <div className="detail-icon-wrapper active-icon">
+              <Brain size={40} className="text-white floating-icon" />
+            </div>
+            <div>
+              <h1 className="detail-title">Active Recall</h1>
+              <p className="detail-subtitle">Berhenti membaca ulang! Uji otak Anda secara aktif untuk memindahkan informasi dari memori jangka pendek ke jangka panjang.</p>
+            </div>
+          </div>
+        </header>
+
+        <div className="detail-grid mt-8">
+          <div className="main-content">
+            <div className="glass-panel p-8 active-simulator">
+              <h3 className="font-bold text-xl mb-2 flex items-center"><Zap className="mr-2 text-purple-400" /> Flashcard Interaktif</h3>
+              <p className="text-muted text-sm mb-6 line-height-1.5">
+                Coba praktikkan *Active Recall* sekarang. Baca pertanyaannya, coba jawab dalam hati, lalu klik kartu untuk melihat apakah ingatan Anda akurat!
+              </p>
+              
+              <div className="flashcard-container mb-6" onClick={() => setIsFlipped(!isFlipped)}>
+                <div className={`flashcard ${isFlipped ? 'flipped' : ''}`}>
+                  <div className="flashcard-front">
+                    <span className="flashcard-badge">Pertanyaan {cardIndex + 1}/{flashcards.length}</span>
+                    <h4 className="text-2xl font-bold text-center px-6">{flashcards[cardIndex].q}</h4>
+                    <p className="text-sm text-purple-300 mt-6 absolute bottom-6"><RotateCcw size={14} className="inline mr-1" /> Klik untuk membalik</p>
+                  </div>
+                  <div className="flashcard-back">
+                    <span className="flashcard-badge answer-badge">Jawaban</span>
+                    <p className="text-lg text-center px-6">{flashcards[cardIndex].a}</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-center gap-4">
+                <button className="btn btn-outline-purple" onClick={prevCard}>Sebelumnya</button>
+                <button className="btn btn-primary-purple" onClick={nextCard}>Selanjutnya</button>
+              </div>
+            </div>
+
+            <div className="steps-wrapper mt-6">
+              <div className="steps-title"><Zap className="mr-2 text-purple-400" /> Cara Menerapkan Active Recall</div>
+              <div className="steps-container">
+                <div className="step-item active-step">
+                  <div className="step-number active-number">1</div>
+                  <div className="step-content">
+                    <h4>Baca & Pahami</h4>
+                    <p className="text-muted text-sm">Pelajari materi seperti biasa dari buku atau catatan Anda untuk pertama kalinya.</p>
+                  </div>
+                </div>
+                <div className="step-item active-step">
+                  <div className="step-number active-number">2</div>
+                  <div className="step-content">
+                    <h4>Tutup Sumber Materi</h4>
+                    <p className="text-muted text-sm">Singkirkan semua buku dan catatan. Siapkan kertas kosong atau kanvas digital.</p>
+                  </div>
+                </div>
+                <div className="step-item active-step">
+                  <div className="step-number active-number">3</div>
+                  <div className="step-content">
+                    <h4>Tuliskan/Ucapkan</h4>
+                    <p className="text-muted text-sm">Keluarkan semua yang Anda ingat tentang materi tersebut tanpa melihat contekan sedikitpun.</p>
+                  </div>
+                </div>
+                <div className="step-item active-step">
+                  <div className="step-number active-number">4</div>
+                  <div className="step-content">
+                    <h4>Verifikasi & Koreksi</h4>
+                    <p className="text-muted text-sm">Buka kembali catatan Anda. Cek bagian mana yang salah atau terlupa, lalu pelajari ulang bagian itu.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="sidebar-content">
+            <div className="sidebar-panel">
+              <h3>Kenapa Ini Efektif?</h3>
+              <ul className="benefits-list">
+                <li>
+                  <CheckCircle2 size={18} className="text-purple-400" />
+                  <div>
+                    <strong>Proses Pemanggilan Memori</strong>
+                    Membaca adalah *input*, sedangkan ujian adalah *output*. Active recall melatih otak Anda untuk *output* sejak dini.
+                  </div>
+                </li>
+                <li>
+                  <CheckCircle2 size={18} className="text-purple-400" />
+                  <div>
+                    <strong>Efisiensi Waktu Ekstrem</strong>
+                    Studi membuktikan siswa yang melakukan 1 sesi *active recall* lebih unggul dibanding siswa yang membaca ulang buku 4 kali.
+                  </div>
+                </li>
+                <li>
+                  <CheckCircle2 size={18} className="text-purple-400" />
+                  <div>
+                    <strong>Mencegah Panik Saat Ujian</strong>
+                    Anda sudah terbiasa dengan tekanan untuk mengingat informasi secara mandiri (mensimulasikan kondisi ujian sesungguhnya).
+                  </div>
+                </li>
+              </ul>
+              
+              <div className="pro-tip-box" style={{background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(0, 0, 0, 0.3))', borderColor: 'rgba(168, 85, 247, 0.2)'}}>
+                <h4 className="text-purple-400">💡 PRO TIP</h4>
+                <p className="text-sm text-gray-300 mt-2 line-height-1.5">
+                  Anda bisa meminta AI di pojok kanan bawah dengan perintah: "Buatkan saya 5 pertanyaan kuis dari materi [Topik Anda] untuk latihan Active Recall."
                 </p>
               </div>
             </div>
