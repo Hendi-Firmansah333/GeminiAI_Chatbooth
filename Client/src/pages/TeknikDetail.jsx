@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Play, Pause, RotateCcw, Clock, Target, CheckCircle2, ChevronRight, Zap } from 'lucide-react';
+import { ArrowLeft, Play, Pause, RotateCcw, Clock, Target, CheckCircle2, ChevronRight, Zap, BookOpen, RefreshCw } from 'lucide-react';
 import './TeknikDetail.css';
 
 export default function TeknikDetail() {
@@ -10,6 +10,27 @@ export default function TeknikDetail() {
   const [timeLeft, setTimeLeft] = useState(25 * 60);
   const [isActive, setIsActive] = useState(false);
   const [mode, setMode] = useState('work'); // 'work' or 'break'
+
+  // Spaced Repetition Simulation State
+  const [spacedDay, setSpacedDay] = useState(0);
+  const [spacedRetention, setSpacedRetention] = useState(100);
+  const [spacedReviews, setSpacedReviews] = useState(0);
+
+  const simulateDayPass = () => {
+    setSpacedDay(prev => prev + 1);
+    setSpacedRetention(prev => Math.max(0, Math.floor(prev - (40 / (spacedReviews + 1)))));
+  };
+
+  const reviewMaterial = () => {
+    setSpacedRetention(100);
+    setSpacedReviews(prev => prev + 1);
+  };
+  
+  const resetSpacedSimulation = () => {
+    setSpacedDay(0);
+    setSpacedRetention(100);
+    setSpacedReviews(0);
+  };
 
   useEffect(() => {
     let interval = null;
@@ -211,11 +232,14 @@ export default function TeknikDetail() {
                 rows="7"
               ></textarea>
               
-              <div className="flex justify-between items-center mt-4">
-                <span className="text-xs text-blue-400 font-medium bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
-                  Ingat: Jika Anda tidak bisa menjelaskannya secara sederhana, Anda belum memahaminya dengan baik.
-                </span>
-                <button className="btn btn-primary bg-blue-600 hover:bg-blue-700 border-none">Simpan Penjelasan</button>
+              <div className="feynman-actions mt-4">
+                <div className="feynman-reminder">
+                  <strong>Ingat:</strong> Jika Anda tidak bisa menjelaskannya secara sederhana, Anda belum memahaminya dengan baik.
+                </div>
+                <button className="btn btn-primary btn-save-feynman">
+                  <BookOpen size={18} className="mr-2" />
+                  Simpan Penjelasan
+                </button>
               </div>
             </div>
 
@@ -286,6 +310,136 @@ export default function TeknikDetail() {
                 <h4 className="text-blue-400">💡 PRO TIP</h4>
                 <p className="text-sm text-gray-300 mt-2 line-height-1.5">
                   Anda bisa menyuruh Chatbot AI di kanan bawah untuk: "Berikan saya perumpamaan/analogi kehidupan nyata untuk menjelaskan konsep [Topik Anda]".
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === 'spaced') {
+    return (
+      <div className="teknik-detail-page dashboard animate-fade-in">
+        <Link to="/teknik-belajar" className="back-link">
+          <ArrowLeft size={18} /> Kembali ke Teknik Belajar
+        </Link>
+
+        <header className="detail-hero spaced-hero mt-6">
+          <div className="hero-content">
+            <div className="detail-icon-wrapper spaced-icon">
+              <RefreshCw size={40} className="text-white floating-icon" />
+            </div>
+            <div>
+              <h1 className="detail-title">Spaced Repetition</h1>
+              <p className="detail-subtitle">Lawan "Kurva Lupa" alami otak Anda dengan meninjau ulang materi pada interval waktu yang semakin renggang.</p>
+            </div>
+          </div>
+        </header>
+
+        <div className="detail-grid mt-8">
+          <div className="main-content">
+            <div className="glass-panel p-8 spaced-simulator">
+              <h3 className="font-bold text-xl mb-2 flex items-center"><Zap className="mr-2 text-emerald-400" /> Simulator Kurva Lupa (Ebbinghaus)</h3>
+              <p className="text-muted text-sm mb-8 line-height-1.5">
+                Coba simulasikan bagaimana ingatan otak Anda bekerja. Biarkan hari berlalu dan lihat ingatan Anda menurun, lalu klik Review untuk memperkuat ingatan secara permanen!
+              </p>
+              
+              <div className="simulation-stats flex justify-between mb-2">
+                <span className="font-bold text-lg">Hari ke-{spacedDay}</span>
+                <span className="font-bold text-lg text-emerald-400">Total Review: {spacedReviews}x</span>
+              </div>
+              
+              <div className="retention-bar-container mb-2">
+                <div 
+                  className="retention-bar" 
+                  style={{ width: `${spacedRetention}%`, backgroundColor: spacedRetention > 50 ? '#10b981' : spacedRetention > 25 ? '#f59e0b' : '#ef4444' }}
+                ></div>
+              </div>
+              <div className="text-right text-sm font-bold mb-8" style={{ color: spacedRetention > 50 ? '#10b981' : spacedRetention > 25 ? '#f59e0b' : '#ef4444' }}>
+                Kekuatan Ingatan: {spacedRetention}%
+              </div>
+              
+              <div className="spaced-actions flex flex-wrap gap-4 justify-center">
+                <button className="btn btn-simulate-day" onClick={simulateDayPass}>
+                  <ChevronRight size={18} /> Lewati 1 Hari
+                </button>
+                <button className="btn btn-review-material" onClick={reviewMaterial}>
+                  <BookOpen size={18} /> Review Materi Sekarang
+                </button>
+                <button className="btn btn-reset-spaced" onClick={resetSpacedSimulation}>
+                  <RotateCcw size={18} /> Ulang
+                </button>
+              </div>
+            </div>
+
+            <div className="steps-wrapper mt-6">
+              <div className="steps-title"><Zap className="mr-2 text-emerald-400" /> Interval Ideal (Metode Wozniak)</div>
+              <div className="steps-container">
+                <div className="step-item spaced-step">
+                  <div className="step-number spaced-number">1</div>
+                  <div className="step-content">
+                    <h4>Review Pertama</h4>
+                    <p className="text-muted text-sm">Lakukan pengulangan 1 hari setelah pertama kali mempelajari materi. (H+1)</p>
+                  </div>
+                </div>
+                <div className="step-item spaced-step">
+                  <div className="step-number spaced-number">2</div>
+                  <div className="step-content">
+                    <h4>Review Kedua</h4>
+                    <p className="text-muted text-sm">Lakukan pengulangan 3 hari setelah review pertama. (H+4)</p>
+                  </div>
+                </div>
+                <div className="step-item spaced-step">
+                  <div className="step-number spaced-number">3</div>
+                  <div className="step-content">
+                    <h4>Review Ketiga</h4>
+                    <p className="text-muted text-sm">Lakukan pengulangan 7 hari (seminggu) setelah review kedua. (H+11)</p>
+                  </div>
+                </div>
+                <div className="step-item spaced-step">
+                  <div className="step-number spaced-number">4</div>
+                  <div className="step-content">
+                    <h4>Review Keempat</h4>
+                    <p className="text-muted text-sm">Lakukan pengulangan sebulan (30 hari) kemudian untuk memori permanen.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="sidebar-content">
+            <div className="sidebar-panel">
+              <h3>Kenapa Ini Efektif?</h3>
+              <ul className="benefits-list">
+                <li>
+                  <CheckCircle2 size={18} className="text-emerald-400" />
+                  <div>
+                    <strong>Melawan Lupa Alami</strong>
+                    Otak manusia didesain untuk membuang informasi yang jarang dipakai (Kurva Ebbinghaus).
+                  </div>
+                </li>
+                <li>
+                  <CheckCircle2 size={18} className="text-emerald-400" />
+                  <div>
+                    <strong>Hemat Waktu Belajar</strong>
+                    Daripada SKS (Sistem Kebut Semalam) 10 jam, lebih baik belajar 1 jam yang diulang 10 kali dalam sebulan.
+                  </div>
+                </li>
+                <li>
+                  <CheckCircle2 size={18} className="text-emerald-400" />
+                  <div>
+                    <strong>Otot Memori Terlatih</strong>
+                    Setiap kali Anda me-*review* materi sesaat sebelum Anda melupakannya, jalur saraf ingatan tersebut makin menebal.
+                  </div>
+                </li>
+              </ul>
+              
+              <div className="pro-tip-box" style={{background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(0, 0, 0, 0.3))', borderColor: 'rgba(16, 185, 129, 0.2)'}}>
+                <h4 className="text-emerald-400">💡 PRO TIP</h4>
+                <p className="text-sm text-gray-300 mt-2 line-height-1.5">
+                  Anda bisa memanfaatkan fitur "Buat Jadwal Belajar" di halaman Chatbot untuk secara otomatis membuat jadwal Spaced Repetition untuk materi ujian Anda!
                 </p>
               </div>
             </div>
