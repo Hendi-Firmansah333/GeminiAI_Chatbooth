@@ -640,3 +640,72 @@
   border: 1px solid rgba(168, 85, 247, 0.3);
   box-shadow: 0 4px 10px rgba(168, 85, 247, 0.1);
 }
+
+/* -------------------------------------
+   SQ3R Specific Styles
+------------------------------------- */
+
+.sq3r-hero {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(30, 32, 50, 0.8));
+  box-shadow: inset 0 0 40px rgba(245, 158, 11, 0.05);
+}
+
+.sq3r-icon {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+}
+
+.sq3r-simulator {
+  background: linear-gradient(145deg, rgba(20, 22, 38, 0.7), rgba(15, 17, 26, 0.9));
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 30px rgba(245, 158, 11, 0.05);
+}
+
+.sq3r-tabs-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.sq3r-tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.5rem;
+}
+
+.sq3r-tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sq3r-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+.sq3r-tab-btn.active {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.sq3r-tab-content {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.sq3r-step .step-number {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.05));
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.1);
+}

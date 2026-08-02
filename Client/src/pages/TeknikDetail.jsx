@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Play, Pause, RotateCcw, Clock, Target, CheckCircle2, ChevronRight, Zap, BookOpen, RefreshCw, Brain } from 'lucide-react';
+import { ArrowLeft, Play, Pause, RotateCcw, Clock, Target, CheckCircle2, ChevronRight, Zap, BookOpen, RefreshCw, Brain, BookMarked } from 'lucide-react';
 import './TeknikDetail.css';
 
 export default function TeknikDetail() {
@@ -54,6 +54,16 @@ export default function TeknikDetail() {
     setTimeout(() => {
       setCardIndex((prev) => (prev === 0 ? flashcards.length - 1 : prev - 1));
     }, 150);
+  };
+
+  // SQ3R State
+  const [activeSq3rTab, setActiveSq3rTab] = useState('survey');
+  const sq3rContent = {
+    survey: { title: "S - Survey (Tinjau)", desc: "Jangan langsung membaca secara membabi buta! Tinjau materi secara sekilas. Lihat daftar isi, judul bab, sub-judul, teks tebal/miring, grafik, dan paragraf kesimpulan di akhir bab. Tujuannya untuk memetakan kerangka besar materi di otak sebelum memahaminya secara rinci." },
+    question: { title: "Q - Question (Tanya)", desc: "Ubah semua judul bab dan sub-judul menjadi daftar pertanyaan. Misalnya, sub-judul 'Dampak Inflasi' diubah menjadi 'Apa saja dampak spesifik inflasi terhadap masyarakat?'. Rasa ingin tahu ini akan 'membangunkan' otak Anda untuk fokus mencari jawaban." },
+    read: { title: "R1 - Read (Baca)", desc: "Sekarang barulah Anda mulai membaca teksnya. BACA SECARA AKTIF. Jangan membaca untuk menghafal, tetapi bacalah HANYA dengan satu tujuan utama: Mencari jawaban dari daftar pertanyaan yang telah Anda buat di tahap Question." },
+    recite: { title: "R2 - Recite (Ucapkan)", desc: "Berhenti setiap selesai membaca satu bagian/sub-bab. Palingkan pandangan dari buku, lalu coba ucapkan jawaban dari pertanyaan Anda tadi dengan lantang menggunakan kata-kata Anda sendiri, atau tuliskan di kertas buram." },
+    review: { title: "R3 - Review (Ulangi)", desc: "Setelah seluruh bab selesai dibaca, lakukan tinjauan akhir. Coba jawab semua pertanyaan dari awal sampai akhir. Jika ada jawaban yang salah atau Anda lupa, buka kembali buku pada bagian tersebut dan pelajari ulang dengan cepat." }
   };
 
   useEffect(() => {
@@ -586,6 +596,128 @@ export default function TeknikDetail() {
                 <h4 className="text-purple-400">💡 PRO TIP</h4>
                 <p className="text-sm text-gray-300 mt-2 line-height-1.5">
                   Anda bisa meminta AI di pojok kanan bawah dengan perintah: "Buatkan saya 5 pertanyaan kuis dari materi [Topik Anda] untuk latihan Active Recall."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === 'sq3r') {
+    return (
+      <div className="teknik-detail-page dashboard animate-fade-in">
+        <Link to="/teknik-belajar" className="back-link">
+          <ArrowLeft size={18} /> Kembali ke Teknik Belajar
+        </Link>
+
+        <header className="detail-hero sq3r-hero mt-6">
+          <div className="hero-content">
+            <div className="detail-icon-wrapper sq3r-icon">
+              <BookMarked size={40} className="text-white floating-icon" />
+            </div>
+            <div>
+              <h1 className="detail-title">Metode SQ3R</h1>
+              <p className="detail-subtitle">Sistem membaca komprehensif untuk buku teks (*textbook*) tebal agar Anda tidak mudah bosan dan materi masuk ke otak 3x lipat lebih kuat.</p>
+            </div>
+          </div>
+        </header>
+
+        <div className="detail-grid mt-8">
+          <div className="main-content">
+            <div className="glass-panel p-8 sq3r-simulator">
+              <h3 className="font-bold text-xl mb-4 flex items-center"><Zap className="mr-2 text-amber-400" /> Panduan Interaktif SQ3R</h3>
+              <p className="text-muted text-sm mb-6 line-height-1.5">
+                Metode ini terdiri dari 5 tahapan berurutan. Klik pada masing-masing tab di bawah ini untuk melihat apa yang harus Anda lakukan di setiap tahapnya.
+              </p>
+              
+              <div className="sq3r-tabs-container">
+                <div className="sq3r-tabs-nav">
+                  {Object.keys(sq3rContent).map(key => (
+                    <button 
+                      key={key}
+                      className={`sq3r-tab-btn ${activeSq3rTab === key ? 'active' : ''}`}
+                      onClick={() => setActiveSq3rTab(key)}
+                    >
+                      {key.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+                
+                <div className="sq3r-tab-content p-6 mt-4">
+                  <h4 className="text-2xl font-bold text-amber-400 mb-4">{sq3rContent[activeSq3rTab].title}</h4>
+                  <p className="text-lg leading-relaxed text-gray-200">{sq3rContent[activeSq3rTab].desc}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="steps-wrapper mt-6">
+              <div className="steps-title"><BookMarked className="mr-2 text-amber-400" /> Aturan Emas SQ3R</div>
+              <div className="steps-container">
+                <div className="step-item sq3r-step">
+                  <div className="step-number sq3r-number">1</div>
+                  <div className="step-content">
+                    <h4>Jangan Lewati "S" & "Q"</h4>
+                    <p className="text-muted text-sm">Banyak orang melompat langsung ke "Read". Padahal tahap Survey dan Question adalah fondasi untuk membaca aktif.</p>
+                  </div>
+                </div>
+                <div className="step-item sq3r-step">
+                  <div className="step-number sq3r-number">2</div>
+                  <div className="step-content">
+                    <h4>Gunakan Kata Sendiri</h4>
+                    <p className="text-muted text-sm">Saat tahap "Recite", jangan menghafal kalimat persis dari buku. Otak lebih mudah mengingat kata-kata buatan sendiri.</p>
+                  </div>
+                </div>
+                <div className="step-item sq3r-step">
+                  <div className="step-number sq3r-number">3</div>
+                  <div className="step-content">
+                    <h4>Tulis Pertanyaan di Kertas</h4>
+                    <p className="text-muted text-sm">Akan jauh lebih efektif jika Anda benar-benar menuliskan daftar pertanyaan dari tahap "Q" di sebuah kertas coretan.</p>
+                  </div>
+                </div>
+                <div className="step-item sq3r-step">
+                  <div className="step-number sq3r-number">4</div>
+                  <div className="step-content">
+                    <h4>Gabungkan dengan Spaced Repetition</h4>
+                    <p className="text-muted text-sm">Gunakan metode pengulangan berkala pada tahap "Review" untuk memastikan materi melekat selamanya di otak.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="sidebar-content">
+            <div className="sidebar-panel">
+              <h3>Kenapa Ini Efektif?</h3>
+              <ul className="benefits-list">
+                <li>
+                  <CheckCircle2 size={18} className="text-amber-400" />
+                  <div>
+                    <strong>Membaca dengan Tujuan</strong>
+                    Otak manusia didesain untuk memecahkan masalah. Dengan mengubah buku menjadi sekumpulan pertanyaan, membaca terasa seperti berburu jawaban.
+                  </div>
+                </li>
+                <li>
+                  <CheckCircle2 size={18} className="text-amber-400" />
+                  <div>
+                    <strong>Anti Ngantuk & Bosan</strong>
+                    Karena Anda secara konstan berganti *mode* dari mensurvei, membuat pertanyaan, membaca singkat, hingga berucap (recite).
+                  </div>
+                </li>
+                <li>
+                  <CheckCircle2 size={18} className="text-amber-400" />
+                  <div>
+                    <strong>Meningkatkan Retensi 3x Lipat</strong>
+                    Tahap *recite* dan *review* secara otomatis mengaktifkan mekanisme *active recall* di dalam otak Anda secara instan.
+                  </div>
+                </li>
+              </ul>
+              
+              <div className="pro-tip-box" style={{background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(0, 0, 0, 0.3))', borderColor: 'rgba(245, 158, 11, 0.2)'}}>
+                <h4 className="text-amber-400">💡 PRO TIP</h4>
+                <p className="text-sm text-gray-300 mt-2 line-height-1.5">
+                  Sulit memahami paragraf panjang? Salin paragraf tersebut dan minta Chatbot AI di kanan bawah untuk: "Ringkas paragraf ini ke dalam 3 poin utama saja."
                 </p>
               </div>
             </div>
