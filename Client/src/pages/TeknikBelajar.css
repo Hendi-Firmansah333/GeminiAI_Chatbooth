@@ -98,22 +98,27 @@
   color: #e2e8f0;
 }
 
-/* Grid */
+/* -------------------------
+   Teknik Grid Layout
+------------------------- */
 .teknik-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
 }
 
-/* Tech Card */
 .tech-card {
-  padding: 1.75rem;
-  border-radius: 20px;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  background: rgba(20, 22, 38, 0.4);
   display: flex;
   flex-direction: column;
+  padding: 2rem;
+  border-radius: 20px;
+  background: rgba(20, 22, 38, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
   opacity: 0; /* for staggered animation */
   animation: slideUpFade 0.6s ease-out forwards;
 }
@@ -208,56 +213,61 @@
 
 /* Power Combo Section */
 .power-combo-section {
-  padding: 2rem;
+  padding: 2.5rem;
   border-radius: 24px;
   background: linear-gradient(to right, rgba(20, 22, 38, 0.6), rgba(30, 20, 50, 0.4));
   border-left: 4px solid var(--accent-color);
+  margin-top: 3rem;
+  margin-bottom: 2rem;
 }
 
 .combo-header {
   display: flex;
   align-items: center;
   gap: 1rem;
+  margin-bottom: 2.5rem;
 }
 
 .combo-icon {
   background: rgba(255, 255, 255, 0.1);
-  padding: 0.75rem;
-  border-radius: 12px;
+  padding: 0.85rem;
+  border-radius: 14px;
   color: #fbbf24;
 }
 
 .combo-cards-wrapper {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .combo-card {
   background: rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.03);
-  border-radius: 16px;
-  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 2rem;
   position: relative;
-  transition: transform 0.2s;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .combo-card:hover {
-  transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.03);
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
 .combo-badge {
   position: absolute;
-  top: -10px;
-  right: 20px;
+  top: -12px;
+  left: 24px;
   background: linear-gradient(to right, #f59e0b, #d97706);
   color: white;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  padding: 0.2rem 0.6rem;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+  padding: 0.3rem 0.8rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+  letter-spacing: 0.5px;
 }
 
 .combo-benefits {
