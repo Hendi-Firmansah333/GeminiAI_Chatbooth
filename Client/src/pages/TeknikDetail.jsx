@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Play, Pause, RotateCcw, Clock, Target, CheckCircle2, ChevronRight, Zap, BookOpen, RefreshCw, Brain, BookMarked } from 'lucide-react';
+import { ArrowLeft, Play, Pause, RotateCcw, Clock, Target, CheckCircle2, ChevronRight, Zap, BookOpen, RefreshCw, Brain, BookMarked, Layers } from 'lucide-react';
 import './TeknikDetail.css';
 
 export default function TeknikDetail() {
@@ -65,6 +65,9 @@ export default function TeknikDetail() {
     recite: { title: "R2 - Recite (Ucapkan)", desc: "Berhenti setiap selesai membaca satu bagian/sub-bab. Palingkan pandangan dari buku, lalu coba ucapkan jawaban dari pertanyaan Anda tadi dengan lantang menggunakan kata-kata Anda sendiri, atau tuliskan di kertas buram." },
     review: { title: "R3 - Review (Ulangi)", desc: "Setelah seluruh bab selesai dibaca, lakukan tinjauan akhir. Coba jawab semua pertanyaan dari awal sampai akhir. Jika ada jawaban yang salah atau Anda lupa, buka kembali buku pada bagian tersebut dan pelajari ulang dengan cepat." }
   };
+
+  // Interleaving State
+  const [interleaveMode, setInterleaveMode] = useState('blocked');
 
   useEffect(() => {
     let interval = null;
@@ -718,6 +721,160 @@ export default function TeknikDetail() {
                 <h4 className="text-amber-400">💡 PRO TIP</h4>
                 <p className="text-sm text-gray-300 mt-2 line-height-1.5">
                   Sulit memahami paragraf panjang? Salin paragraf tersebut dan minta Chatbot AI di kanan bawah untuk: "Ringkas paragraf ini ke dalam 3 poin utama saja."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === 'interleaving') {
+    return (
+      <div className="teknik-detail-page dashboard animate-fade-in">
+        <Link to="/teknik-belajar" className="back-link">
+          <ArrowLeft size={18} /> Kembali ke Teknik Belajar
+        </Link>
+
+        <header className="detail-hero interleaving-hero mt-6">
+          <div className="hero-content">
+            <div className="detail-icon-wrapper interleaving-icon">
+              <Layers size={40} className="text-white floating-icon" />
+            </div>
+            <div>
+              <h1 className="detail-title">Interleaving</h1>
+              <p className="detail-subtitle">Latih otak Anda mengenali KAPAN harus menggunakan sebuah rumus/konsep dengan cara mengacak urutan topik belajar, bukan mempelajarinya secara berurutan.</p>
+            </div>
+          </div>
+        </header>
+
+        <div className="detail-grid mt-8">
+          <div className="main-content">
+            <div className="glass-panel p-8 interleaving-simulator">
+              <h3 className="font-bold text-xl mb-4 flex items-center"><Zap className="mr-2 text-cyan-400" /> Blocked vs Interleaved Practice</h3>
+              <p className="text-muted text-sm mb-6 line-height-1.5">
+                Bandingkan dua cara belajar di bawah ini. Klik tombol untuk melihat perbedaannya.
+              </p>
+              
+              <div className="flex justify-center gap-4 mb-8">
+                <button 
+                  className={`btn ${interleaveMode === 'blocked' ? 'btn-active-blocked' : 'btn-inactive'}`}
+                  onClick={() => setInterleaveMode('blocked')}
+                >
+                  Belajar Terpusat (Blocked)
+                </button>
+                <button 
+                  className={`btn ${interleaveMode === 'interleaved' ? 'btn-active-interleaved' : 'btn-inactive'}`}
+                  onClick={() => setInterleaveMode('interleaved')}
+                >
+                  Belajar Acak (Interleaved)
+                </button>
+              </div>
+              
+              <div className="schedule-visualization">
+                {interleaveMode === 'blocked' ? (
+                  <div className="animate-fade-in text-center">
+                    <p className="text-sm font-bold text-gray-300 mb-4">Mempelajari satu topik berulang kali sebelum pindah ke topik lain.</p>
+                    <div className="flex gap-2 justify-center flex-wrap mb-4">
+                      <div className="topic-block topic-a">Topik A</div>
+                      <div className="topic-block topic-a">Topik A</div>
+                      <div className="topic-block topic-a">Topik A</div>
+                      <div className="topic-block topic-b ml-4">Topik B</div>
+                      <div className="topic-block topic-b">Topik B</div>
+                      <div className="topic-block topic-b">Topik B</div>
+                    </div>
+                    <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl text-left mt-6">
+                      <span className="text-red-400 font-bold block mb-1">Masalah:</span>
+                      <p className="text-sm text-gray-300">Terasa mudah dan lancar, namun ilusi kompetensi tinggi. Otak tidak berlatih membedakan jenis soal yang berbeda karena sudah tahu pasti rumus apa yang dipakai.</p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="animate-fade-in text-center">
+                    <p className="text-sm font-bold text-cyan-400 mb-4">Mencampur berbagai jenis topik/masalah dalam satu sesi belajar.</p>
+                    <div className="flex gap-2 justify-center flex-wrap mb-4">
+                      <div className="topic-block topic-a">Topik A</div>
+                      <div className="topic-block topic-b">Topik B</div>
+                      <div className="topic-block topic-c">Topik C</div>
+                      <div className="topic-block topic-b ml-4">Topik B</div>
+                      <div className="topic-block topic-c">Topik C</div>
+                      <div className="topic-block topic-a">Topik A</div>
+                    </div>
+                    <div className="bg-cyan-500/10 border border-cyan-500/20 p-4 rounded-xl text-left mt-6">
+                      <span className="text-cyan-400 font-bold block mb-1">Hasil:</span>
+                      <p className="text-sm text-gray-300">Terasa lebih sulit dan lambat di awal, tetapi otak berlatih keras mengidentifikasi jenis masalah dan memilih solusi (rumus) yang tepat layaknya saat ujian sungguhan.</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="steps-wrapper mt-6">
+              <div className="steps-title"><Layers className="mr-2 text-cyan-400" /> Cara Melakukan Interleaving</div>
+              <div className="steps-container">
+                <div className="step-item interleaving-step">
+                  <div className="step-number interleaving-number">1</div>
+                  <div className="step-content">
+                    <h4>Pilih Topik Terkait</h4>
+                    <p className="text-muted text-sm">Pilih 3-4 topik yang saling berkaitan, misalnya Matematika (Aljabar, Geometri, Statistik) atau sub-topik Sejarah yang serupa.</p>
+                  </div>
+                </div>
+                <div className="step-item interleaving-step">
+                  <div className="step-number interleaving-number">2</div>
+                  <div className="step-content">
+                    <h4>Pecah Waktu Belajar</h4>
+                    <p className="text-muted text-sm">Jika Anda punya 90 menit, jangan habiskan semuanya untuk Topik A. Bagi menjadi 30 mnt Topik A, 30 mnt Topik B, dst.</p>
+                  </div>
+                </div>
+                <div className="step-item interleaving-step">
+                  <div className="step-number interleaving-number">3</div>
+                  <div className="step-content">
+                    <h4>Acak Urutan</h4>
+                    <p className="text-muted text-sm">Pada sesi berikutnya, jangan mulai dari urutan yang sama (A-B-C). Acak menjadi B-C-A atau C-A-B agar otak terus beradaptasi.</p>
+                  </div>
+                </div>
+                <div className="step-item interleaving-step">
+                  <div className="step-number interleaving-number">4</div>
+                  <div className="step-content">
+                    <h4>Terima Kesulitan</h4>
+                    <p className="text-muted text-sm">Sadarilah bahwa Anda akan sering berbuat salah di awal, dan itu justru pertanda otak Anda sedang membangun koneksi saraf yang kuat.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="sidebar-content">
+            <div className="sidebar-panel">
+              <h3>Kenapa Ini Efektif?</h3>
+              <ul className="benefits-list">
+                <li>
+                  <CheckCircle2 size={18} className="text-cyan-400" />
+                  <div>
+                    <strong>Pembedaan Konsep</strong>
+                    Melatih otak mencari perbedaan halus antara masalah yang mirip, sehingga Anda tidak salah pilih rumus saat ujian.
+                  </div>
+                </li>
+                <li>
+                  <CheckCircle2 size={18} className="text-cyan-400" />
+                  <div>
+                    <strong>Fokus Tinggi</strong>
+                    Pergantian topik menjaga kebaruan (*novelty*) sehingga otak tidak mudah bosan dan kehilangan fokus.
+                  </div>
+                </li>
+                <li>
+                  <CheckCircle2 size={18} className="text-cyan-400" />
+                  <div>
+                    <strong>Simulasi Ujian Asli</strong>
+                    Soal ujian akhir hampir selalu diacak dan tidak urut per bab. Interleaving mempersiapkan otak Anda persis untuk situasi tersebut.
+                  </div>
+                </li>
+              </ul>
+              
+              <div className="pro-tip-box" style={{background: 'linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(0, 0, 0, 0.3))', borderColor: 'rgba(6, 182, 212, 0.2)'}}>
+                <h4 className="text-cyan-400">💡 PRO TIP</h4>
+                <p className="text-sm text-gray-300 mt-2 line-height-1.5">
+                  Anda bisa menyuruh Chatbot di pojok kanan bawah: "Berikan saya 6 pertanyaan acak campuran dari Bab 1, 2, dan 3 untuk saya kerjakan sekarang."
                 </p>
               </div>
             </div>
